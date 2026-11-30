@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Convidados | Painel Admin | Livia & Messias</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+
+  <body class="admin-auth-pending">
+    <main class="admin-page">
+      <section class="admin-header">
+        <div>
+          <p class="section-subtitle">Painel Administrativo</p>
+
+          <h1>Convidados</h1>
+        </div>
+
+        <button id="logoutButton" class="admin-logout">Sair</button>
+      </section>
+
+      <nav class="admin-nav" aria-label="Navegação administrativa">
+        <a class="admin-nav-link" href="./admin-dashboard.html">Dashboard</a>
+        <a class="admin-nav-link" href="./admin-gifts.html">Presentes</a>
+        <a class="admin-nav-link" href="./admin-rsvps.html">RSVP</a>
+        <a class="admin-nav-link active" href="./admin-guests.html">
+          Convidados
+        </a>
+        <a class="admin-nav-link" href="./admin-settings.html">
+          Configurações
+        </a>
+      </nav>
+
+      <section class="admin-section" id="guests">
+        <div class="admin-section-header admin-list-toolbar">
+          <div>
+            <p class="section-subtitle">Gestão</p>
+
+            <h2>Convidados</h2>
+          </div>
+
+          <div class="admin-section-actions">
+            <button id="refreshGuestsButton" class="admin-action-button icon-action" aria-label="Atualizar convidados" title="Atualizar">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>Atualizar</span>
+            </button>
+
+            <button id="exportGuestsButton" class="admin-action-button icon-action" aria-label="Exportar convidados" title="Exportar">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Exportar</span>
+            </button>
+
+            <button id="openGuestModalButton" class="admin-action-button icon-action success" aria-label="Novo convidado" title="Novo convidado">
+              <i data-lucide="plus" aria-hidden="true"></i>
+              <span>Novo</span>
+            </button>
+          </div>
+        </div>
+
+        <details class="admin-filter-panel" id="guestFiltersPanel">
+          <summary class="admin-filter-panel-toggle">
+            <span>
+              <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+              Filtros
+            </span>
+            <span class="guest-filter-count-group">
+              <small id="guestFilterCount" class="admin-filter-count"></small>
+              <small id="guestPeopleFilterCount" class="admin-filter-count"></small>
+            </span>
+          </summary>
+
+          <div class="admin-filters" aria-label="Filtros de convidados">
+            <div class="admin-filter-field">
+              <label for="guestSearchInput">Buscar</label>
+              <input
+                type="search"
+                id="guestSearchInput"
+                placeholder="Nome ou código do convite"
+              />
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestStatusFilter">Status</label>
+              <select id="guestStatusFilter">
+                <option value="">Todos</option>
+                <option value="active">Ativos</option>
+                <option value="inactive">Inativos</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestResponseFilter">Resposta ao convite</label>
+              <select id="guestResponseFilter">
+                <option value="">Todos</option>
+                <option value="responded">Respondidos</option>
+                <option value="pending">Sem resposta</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestPresenceFilter">Presença</label>
+              <select id="guestPresenceFilter">
+                <option value="">Todas</option>
+                <option value="Sim">Comparecerão</option>
+                <option value="Não">Não comparecerão</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestSaveTheDateSentFilter">Save the Date</label>
+              <select id="guestSaveTheDateSentFilter">
+                <option value="">Todos</option>
+                <option value="sent">Enviados</option>
+                <option value="not_sent">Não enviados</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestInviteSentFilter">Convite oficial</label>
+              <select id="guestInviteSentFilter">
+                <option value="">Todos</option>
+                <option value="sent">Enviados</option>
+                <option value="not_sent">Não enviados</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestTypeFilter">Tipo</label>
+              <select id="guestTypeFilter">
+                <option value="">Todos</option>
+                <option value="individual">Individual</option>
+                <option value="couple">Casal</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestSideFilter">Convidado de</label>
+              <select id="guestSideFilter">
+                <option value="">Todos</option>
+                <option value="couple">Casal</option>
+                <option value="bride">Noiva</option>
+                <option value="groom">Noivo</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-field">
+              <label for="guestTableFilter">Mesa</label>
+              <select id="guestTableFilter">
+                <option value="">Todas</option>
+                <option value="assigned">Com mesa</option>
+                <option value="unassigned">Sem mesa</option>
+              </select>
+            </div>
+
+            <div class="admin-filter-actions">
+              <button
+                type="button"
+                id="clearGuestFiltersButton"
+                class="admin-clear-filters"
+              >
+                Limpar Filtros
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table guests-table">
+            <thead>
+              <tr>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="name">
+                    Nome
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="companions">
+                    Acompanhantes
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="confirmed">
+                    Respondido
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="saveTheDateSent">
+                    Save
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="inviteSent">
+                    Convite
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="status">
+                    Status
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="code">
+                    Código
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="lastAccess">
+                    Último acesso
+                  </button>
+                </th>
+                <th>
+                  <button class="admin-sort-button" data-guest-sort="accesses">
+                    Acessos
+                  </button>
+                </th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="guestsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div
+          id="guestsMobileList"
+          class="admin-mobile-card-list guests-mobile-list"
+          aria-live="polite"
+        ></div>
+      </section>
+    </main>
+
+    <div class="admin-modal" id="guestModal">
+      <div class="admin-modal-content">
+        <button
+          type="button"
+          class="admin-modal-close"
+          id="closeGuestModalButton"
+        >
+          ×
+        </button>
+
+        <h2 id="guestModalTitle">Novo Convidado</h2>
+
+        <form id="guestForm">
+          <div class="admin-form-group">
+            <label>Nome do Convite</label>
+            <input type="text" id="guestNameInput" required />
+          </div>
+
+          <div class="admin-form-group">
+            <label>Tipo de Convite</label>
+
+            <select id="guestInviteTypeInput">
+              <option value="individual">Individual</option>
+              <option value="couple">Casal</option>
+            </select>
+          </div>
+
+          <div class="admin-form-group">
+            <label>Convidado de</label>
+
+            <select id="guestSideInput">
+              <option value="couple">Casal</option>
+              <option value="bride">Noiva</option>
+              <option value="groom">Noivo</option>
+            </select>
+          </div>
+
+          <div id="coupleFields" class="is-hidden">
+            <div class="admin-form-group">
+              <label>Nome da Pessoa 1</label>
+              <input type="text" id="coupleMemberOneInput" />
+            </div>
+
+            <div class="admin-form-group">
+              <label>Nome da Pessoa 2</label>
+              <input type="text" id="coupleMemberTwoInput" />
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label>Quantidade de Acompanhantes</label>
+            <input type="number" id="guestMaxGuestsInput" min="0" value="0" />
+          </div>
+
+          <label class="admin-checkbox">
+            <input type="checkbox" id="guestSaveTheDateSentInput" />
+            <span>Save the Date enviado</span>
+          </label>
+
+          <label class="admin-checkbox">
+            <input type="checkbox" id="guestInviteSentInput" />
+            <span>Convite oficial enviado</span>
+          </label>
+
+          <button type="submit" class="admin-save-button">
+            Salvar Convidado
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="admin-modal" id="invitationMessageModal">
+      <div class="admin-modal-content invitation-message-modal-content">
+        <button
+          type="button"
+          class="admin-modal-close"
+          id="closeInvitationMessageModalButton"
+          aria-label="Fechar mensagem do convite"
+        >
+          &times;
+        </button>
+
+        <p class="invitation-message-eyebrow">Mensagem personalizada</p>
+        <h2>Mensagem do Convite</h2>
+        <p class="invitation-message-description">
+          A mensagem já está personalizada, mas você pode editá-la antes de
+          copiar.
+        </p>
+
+        <div class="admin-form-group invitation-message-field">
+          <label for="invitationMessageVersion">Versão da mensagem</label>
+          <select id="invitationMessageVersion">
+            <option value="short">Versão curta + convite em PDF</option>
+            <option value="intermediate">Versão intermediária + convite em PDF</option>
+            <option value="detailed">Versão detalhada</option>
+          </select>
+          <small id="invitationMessageVersionHelp" class="admin-field-help">
+            Nas versões curta e intermediária, lembre-se de anexar o convite digital em PDF no WhatsApp.
+          </small>
+        </div>
+
+        <div class="admin-form-group invitation-message-field">
+          <label for="invitationMessageInput">Mensagem</label>
+          <textarea
+            id="invitationMessageInput"
+            rows="18"
+            spellcheck="true"
+          ></textarea>
+          <small id="invitationMessageCount" class="admin-field-help"></small>
+        </div>
+
+        <button type="button" id="copyInvitationMessageButton" class="admin-save-button">
+          <i data-lucide="copy" aria-hidden="true"></i>
+          <span>Copiar mensagem</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="admin-modal" id="guestDetailsModal">
+      <div class="admin-modal-content admin-details-modal-content">
+        <button
+          type="button"
+          class="admin-modal-close"
+          id="closeGuestDetailsModalButton"
+        >
+          &times;
+        </button>
+
+        <h2 id="guestDetailsTitle">Detalhes do Convidado</h2>
+
+        <div id="guestDetailsContent" class="admin-details-content"></div>
+      </div>
+    </div>
+
+    <div class="admin-modal" id="guestTableModal">
+      <div class="admin-modal-content">
+        <button
+          type="button"
+          class="admin-modal-close"
+          id="closeGuestTableModalButton"
+          aria-label="Fechar mesa do convidado"
+        >
+          &times;
+        </button>
+
+        <h2 id="guestTableModalTitle">Gerenciar Mesa</h2>
+
+        <form id="guestTableForm" class="admin-form">
+          <div class="admin-form-group">
+            <label for="guestTableInput">Mesa</label>
+            <select id="guestTableInput" required></select>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="guestTableNoteInput">Observação do convidado na mesa</label>
+            <textarea id="guestTableNoteInput" maxlength="400" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="admin-save-button">Salvar Mesa</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="adminToast" class="admin-toast"></div>
+
+    <div class="admin-modal" id="adminRSVPModal">
+      <div class="admin-modal-content">
+        <button
+          type="button"
+          class="admin-modal-close"
+          id="closeAdminRSVPModalButton"
+        >
+          ×
+        </button>
+
+        <h2 id="adminRSVPModalTitle">Confirmar Presença</h2>
+
+        <form id="adminRSVPForm">
+          <div class="admin-form-group">
+            <label> E-mail </label>
+            <input type="email" id="adminRSVPEmailInput" />
+          </div>
+
+          <div class="admin-form-group">
+            <label> Telefone / WhatsApp </label>
+            <input
+              type="tel"
+              id="adminRSVPPhoneInput"
+              placeholder="(85) 99999-9999"
+            />
+          </div>
+
+          <div id="adminRSVPPresenceGroup" class="admin-form-group">
+            <label> Presença </label>
+
+            <select id="adminRSVPPresenceInput">
+              <option value="Sim">Sim</option>
+              <option value="Não">Não</option>
+            </select>
+          </div>
+
+          <div id="adminRSVPCoupleMembers" class="is-hidden"></div>
+
+          <div id="adminRSVPPrimaryFoodSection" class="admin-rsvp-primary-food-section">
+            <h4>Restrição alimentar do convidado principal</h4>
+            <div class="admin-form-group">
+              <label for="adminRSVPFoodRestrictionInput">
+                Possui Restrição Alimentar?
+              </label>
+              <select id="adminRSVPFoodRestrictionInput">
+                <option value="Não">Não</option>
+                <option value="Sim">Sim</option>
+              </select>
+            </div>
+
+            <div
+              id="adminRSVPFoodDetailsGroup"
+              class="admin-form-group is-hidden"
+              hidden
+            >
+              <label> Qual Restrição Alimentar? </label>
+              <input
+                type="text"
+                id="adminRSVPFoodInput"
+                placeholder="Ex.: intolerância à lactose ou alergia a frutos do mar"
+              />
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label> Quantidade de Acompanhantes </label>
+            <select id="adminRSVPGuestCountInput"></select>
+          </div>
+
+          <div id="adminRSVPGuestFields"></div>
+
+          <div class="admin-form-group">
+            <label> Mensagem </label>
+            <textarea id="adminRSVPMessageInput" rows="4"></textarea>
+          </div>
+
+          <button
+            type="button"
+            id="deleteAdminRSVPButton"
+            class="admin-action-button danger is-full-width has-bottom-space is-hidden"
+          >
+            Remover confirmação
+          </button>
+
+          <button type="submit" class="admin-save-button">
+            Salvar confirmação
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/event-config.js"></script>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script src="./js/admin-common.js"></script>
+
+    <script src="./js/admin-bootstrap.js"></script>
+  </body>
+</html>
