@@ -2117,6 +2117,16 @@ function renderGiftCatalogDetails(gift) {
   const quotaDetails = isQuotaGift(gift)
     ? renderQuotaInfo(gift)
     : "";
+  const statusLabel = getGiftCardStatusLabel(gift);
+  const statusClass = getGiftCardStatusClass(statusLabel);
+  const statusSection = `
+    <div class="gift-catalog-details-status-row">
+      <span>Status</span>
+      <strong class="gift-catalog-details-status ${escapeAttribute(statusClass)}">
+        ${safeText(statusLabel)}
+      </strong>
+    </div>
+  `;
   const price = renderGiftTotalPrice(gift);
   const isCombinedGift = isCombinedExternalGift(gift);
   const actions = isQuotaGift(gift)
@@ -2143,6 +2153,7 @@ function renderGiftCatalogDetails(gift) {
       <span class="gift-card-category">${safeText(normalizeGiftCategory(gift))}</span>
 
       <h2>${safeText(gift.name)}</h2>
+      ${statusSection}
 
       ${
         price

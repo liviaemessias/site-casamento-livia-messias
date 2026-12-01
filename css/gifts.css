@@ -1466,6 +1466,53 @@
   line-height: 1.05;
 }
 
+.gift-catalog-details-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.gift-catalog-details-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gift-catalog-details-status.disponivel,
+.gift-catalog-details-status.cotas-disponiveis {
+  border-color: rgba(22, 143, 133, 0.18);
+  background: rgba(22, 143, 133, 0.08);
+  color: #168f85;
+}
+
+.gift-catalog-details-status.reservado,
+.gift-catalog-details-status.reservado-por-voce,
+.gift-catalog-details-status.reservado-por-voces,
+.gift-catalog-details-status.cotas-reservadas {
+  border-color: rgba(167, 120, 35, 0.2);
+  background: rgba(167, 120, 35, 0.09);
+  color: #916313;
+}
+
+.gift-catalog-details-status.comprado,
+.gift-catalog-details-status.comprado-por-voce,
+.gift-catalog-details-status.comprado-por-voces {
+  border-color: rgba(var(--color-primary-rgb), 0.18);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
 .gift-catalog-details .gift-card-category {
   margin-top: 0.15rem;
 }
@@ -2973,6 +3020,14 @@
   .gift-catalog-details,
   .gift-catalog-details-main {
     gap: 0.62rem;
+  }
+
+  .gift-catalog-details-main h2 {
+    margin-bottom: 0;
+  }
+
+  .gift-catalog-details-main h2 + .gift-catalog-details-status-row {
+    margin-top: -0.15rem;
   }
 
   .gift-catalog-details.has-image {

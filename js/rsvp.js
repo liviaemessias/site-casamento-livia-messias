@@ -32,6 +32,9 @@ const shareRsvpMessageToWall = document.getElementById("shareRsvpMessageToWall")
 const shareRsvpMessageToWallLabel = document.getElementById(
   "shareRsvpMessageToWallLabel",
 );
+const shareRsvpMessageToWallState = document.getElementById(
+  "shareRsvpMessageToWallState",
+);
 const rsvpWallMessageHelper = document.getElementById("rsvpWallMessageHelper");
 const rsvpHelpFloatingButton = document.getElementById("rsvpHelpFloatingButton");
 const rsvpHelpModal = document.getElementById("rsvpHelpModal");
@@ -101,18 +104,19 @@ function updateRsvpWallMessageCopy() {
 
   if (hasCurrentWallMessage()) {
     shareRsvpMessageToWallLabel.textContent = isCoupleInvite
-      ? "Atualizar nosso recado no Mural com esta mensagem"
-      : "Atualizar meu recado no Mural com esta mensagem";
-    rsvpWallMessageHelper.textContent =
-      "O recado atual será substituído e voltará para aprovação dos noivos.";
+      ? "Atualizar nosso recado no Mural com esta mensagem?"
+      : "Atualizar meu recado no Mural com esta mensagem?";
+    rsvpWallMessageHelper.textContent = shareRsvpMessageToWall.checked
+      ? "O recado atual será substituído e a nova versão passará por aprovação."
+      : "Seu recado atual continuará no Mural. Esta mensagem só o substituirá se você escolher “Sim”.";
     return;
   }
 
-  shareRsvpMessageToWallLabel.textContent = isCoupleInvite
-    ? "Também queremos enviar esta mensagem para o Mural de Recados"
-    : "Também quero enviar esta mensagem para o Mural de Recados";
-  rsvpWallMessageHelper.textContent =
-    "O recado ficará visível no mural somente após aprovação dos noivos.";
+  shareRsvpMessageToWallLabel.textContent =
+    "Publicar esta mensagem no Mural de Recados?";
+  rsvpWallMessageHelper.textContent = shareRsvpMessageToWall.checked
+    ? "Será enviada para aprovação dos noivos antes de aparecer no Mural."
+    : "A mensagem ficará só no RSVP e não será publicada no Mural.";
 }
 
 function updateRsvpWallMessageOption() {
@@ -127,6 +131,15 @@ function updateRsvpWallMessageOption() {
   const message = getRsvpMessageText();
   const hasMessage = Boolean(message);
   const isTooLong = message.length > RSVP_WALL_MESSAGE_MAX_LENGTH;
+
+  if (shareRsvpMessageToWallState) {
+    shareRsvpMessageToWallState.textContent = shareRsvpMessageToWall.checked
+      ? "Sim"
+      : "Não";
+    shareRsvpMessageToWallState.dataset.state = shareRsvpMessageToWall.checked
+      ? "yes"
+      : "no";
+  }
 
   setElementVisibility(rsvpWallMessageOption, hasMessage);
   rsvpWallMessageOption.dataset.state = isTooLong ? "warning" : "default";
@@ -434,6 +447,11 @@ if (messageField) {
     : "Se quiser, deixe uma mensagem carinhosa para nós 💜";
   messageField.addEventListener("input", updateRsvpWallMessageOption);
 }
+
+shareRsvpMessageToWall?.addEventListener(
+  "change",
+  updateRsvpWallMessageOption,
+);
 
 updateRsvpWallMessageOption();
 
