@@ -1500,17 +1500,14 @@
 .gift-catalog-details-status.reservado-por-voce,
 .gift-catalog-details-status.reservado-por-voces,
 .gift-catalog-details-status.cotas-reservadas {
-  border-color: rgba(167, 120, 35, 0.2);
-  background: rgba(167, 120, 35, 0.09);
-  color: #916313;
+  color: var(--color-primary);
 }
 
 .gift-catalog-details-status.comprado,
 .gift-catalog-details-status.comprado-por-voce,
-.gift-catalog-details-status.comprado-por-voces {
-  border-color: rgba(var(--color-primary-rgb), 0.18);
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+.gift-catalog-details-status.comprado-por-voces,
+.gift-catalog-details-status.informado {
+  color: #7b425a;
 }
 
 .gift-catalog-details .gift-card-category {
